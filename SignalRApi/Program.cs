@@ -12,13 +12,14 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var rotaOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? System.Array.Empty<string>();
 builder.Services.AddCors(opt =>
 {
     opt.AddPolicy("CorsPolicy", builder =>
     {
         builder.AllowAnyHeader()
         .AllowAnyMethod()
-        .SetIsOriginAllowed((host) => true)
+        .WithOrigins(rotaOrigins)
         .AllowCredentials();
     });
 });
